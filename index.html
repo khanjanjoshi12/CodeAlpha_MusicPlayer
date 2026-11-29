@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aftertone is a browser music player with an original electronic playlist.">
+  <meta name="theme-color" content="#101113">
+  <title>Aftertone — Music Player</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>aftertone<span class="dot">.</span></div>
+    <span class="top-label">MUSIC PLAYER</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">Listening room<span class="dot">.</span></h1>
+      <p>Six original electronic instrumentals for late nights.</p></div>
+      <span class="collection"><span aria-hidden="true"></span> NIGHT SIGNALS</span>
+    </section>
+    <div class="workspace">
+      <section class="now" aria-label="Current track">
+        <div class="cover" id="cover" aria-hidden="true">
+          <div class="cover-label"><span>NIGHT SIGNALS</span><span id="art-number">01 / 06</span></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="record"><div class="record-label"><div></div></div></div>
+          <div class="cover-footer"><span class="art-text" id="art-title">Blue Hour</span><span class="cross">✳</span></div>
+        </div>
+        <div class="track-info">
+          <div><p class="eyebrow" id="play-status" role="status">READY TO PLAY</p><h2 id="track-title">Blue Hour</h2><p id="artist">Aftertone Studio</p></div>
+          <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p id="message" class="message" role="alert" hidden></p>
+      </section>
+      <section class="queue" aria-labelledby="queue-title">
+        <div class="queue-head"><div><h2 id="queue-title">Playlist</h2><p id="queue-summary"></p></div>
+          <label class="auto"><input type="checkbox" id="autoplay" checked><span class="switch" aria-hidden="true"></span>Autoplay</label>
+        </div>
+        <div class="columns" aria-hidden="true"><span>#</span><span>TRACK</span><span>TIME</span></div>
+        <ol id="playlist"></ol>
+      </section>
+    </div>
+    <section class="controls" aria-label="Playback controls">
+      <div class="timeline"><span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="44" step="0.1" value="0" aria-label="Playback position" disabled><span id="duration">0:44</span></div>
+      <div class="transport" role="group" aria-label="Track and skip controls">
+        <button class="icon-button track-step" id="previous" type="button" aria-label="Previous track" title="Previous track"></button>
+        <button class="icon-button skip-button" id="backward" type="button" aria-label="Skip backward 20 seconds" title="Skip backward 20 seconds" disabled></button>
+        <button class="icon-button play" id="play" type="button" aria-label="Play"></button>
+        <button class="icon-button skip-button" id="forward" type="button" aria-label="Skip forward 30 seconds" title="Skip forward 30 seconds" disabled></button>
+        <button class="icon-button track-step" id="next" type="button" aria-label="Next track" title="Next track"></button>
+      </div>
+      <div class="volume"><button class="icon-button" id="mute" type="button" aria-label="Mute" aria-pressed="false"></button><input id="volume" type="range" min="0" max="100" value="75" aria-label="Volume"></div>
+    </section>
+    <footer><span>AFTERTONE</span><span>Space to play or pause</span></footer>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+</body>
+</html>
